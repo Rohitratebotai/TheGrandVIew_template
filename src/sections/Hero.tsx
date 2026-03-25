@@ -98,7 +98,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Booking bar — floats above the fold bottom */}
+      {/* Booking bar — floats above the fold bottom
       <div
         ref={bookingRef}
         className="absolute bottom-0 left-0 right-0 opacity-0 z-20"
@@ -134,7 +134,7 @@ const Hero: React.FC = () => {
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
     </section>
   );
 };
