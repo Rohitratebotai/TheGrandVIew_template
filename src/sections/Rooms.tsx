@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { roomsData } from "../data/siteData";
@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Rooms: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
+  // const [active, setActive] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -55,7 +55,7 @@ const Rooms: React.FC = () => {
 
         {/* Cards */}
         <div className="rooms-grid grid grid-cols-1 md:grid-cols-3 gap-6">
-          {roomsData.items.map((room, i) => (
+          {roomsData.items.map((room) => (
             <div
               key={room.id}
               className="room-card card-hover bg-ivory flex flex-col"

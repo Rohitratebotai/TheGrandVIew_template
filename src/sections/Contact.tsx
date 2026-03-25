@@ -7,8 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [form, setForm] = useState({ name: "", email: "", checkin: "", checkout: "", guests: "2", notes: "" });
+  // const [form, setForm] = useState({ name: "", email: "", checkin: "", checkout: "", guests: "2", notes: "" });
   const [sent, setSent] = useState(false);
+
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -31,6 +32,7 @@ const Contact: React.FC = () => {
   }, []);
 
   const handle = (e: React.FormEvent) => { e.preventDefault(); setSent(true); };
+  console.log(sent, handle)
 
   return (
     <section ref={sectionRef} id="contact" className="overflow-hidden"
@@ -125,7 +127,7 @@ const Contact: React.FC = () => {
                 Fill in your details and our team will confirm within 2 hours.
               </p>
 
-              <div className="w-full h-[400px] rounded-2xl overflow-hidden shadow-lg">
+              <div className="w-full h-100 rounded-2xl overflow-hidden shadow-lg">
                 <iframe
                   src="https://www.google.com/maps?q=Chakrata&output=embed"
                   className="w-full h-full border-0"
@@ -149,7 +151,7 @@ const Contact: React.FC = () => {
             <div>
               <h4
                 className="font-display text-2xl font-light tracking-widest  mb-2"
-                style={{ fontFamily: "var(--font-display)"  }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {siteConfig.hotelName.toUpperCase()}
               </h4>

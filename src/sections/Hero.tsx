@@ -1,14 +1,14 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { heroData, siteConfig } from "../data/siteData";
+import { heroData } from "../data/siteData";
 
 const Hero: React.FC = () => {
-  const tagRef      = useRef<HTMLSpanElement>(null);
-  const h1Ref       = useRef<HTMLHeadingElement>(null);
-  const subRef      = useRef<HTMLParagraphElement>(null);
-  const ctaRef      = useRef<HTMLDivElement>(null);
-  const bookingRef  = useRef<HTMLDivElement>(null);
-  const overlayRef  = useRef<HTMLDivElement>(null);
+  const tagRef = useRef<HTMLSpanElement>(null);
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const subRef = useRef<HTMLParagraphElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const bookingRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -18,22 +18,22 @@ const Hero: React.FC = () => {
     tl.fromTo(overlayRef.current,
       { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }
     )
-    .fromTo(tagRef.current,
-      { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, "-=0.5"
-    )
-    .fromTo(h1Ref.current,
-      { y: 70, opacity: 0, skewY: 2 },
-      { y: 0, opacity: 1, skewY: 0, duration: 1.1, ease: "power4.out" }, "-=0.4"
-    )
-    .fromTo(subRef.current,
-      { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.5"
-    )
-    .fromTo(ctaRef.current,
-      { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.4"
-    )
-    .fromTo(bookingRef.current,
-      { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.3"
-    );
+      .fromTo(tagRef.current,
+        { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, "-=0.5"
+      )
+      .fromTo(h1Ref.current,
+        { y: 70, opacity: 0, skewY: 2 },
+        { y: 0, opacity: 1, skewY: 0, duration: 1.1, ease: "power4.out" }, "-=0.4"
+      )
+      .fromTo(subRef.current,
+        { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.5"
+      )
+      .fromTo(ctaRef.current,
+        { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.4"
+      )
+      .fromTo(bookingRef.current,
+        { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.3"
+      );
   }, []);
 
   return (
